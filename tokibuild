@@ -121,12 +121,10 @@ _setup(){
 
 	if [ -f chroot/root/customise_tokiroot.d/postinstall.sh ]; then
 		chroot chroot /root/customise_tokiroot.d/postinstall.sh
-		rm -r chroot/root/customise_tokiroot.d
 	fi
 
 	if [ -f chroot/root/customise_tokiroot.d/preexclude.sh ]; then
 		chroot chroot /root/customise_tokiroot.d/preexclude.sh
-		rm -r chroot/root/customise_tokiroot.d
 	fi
 
 	if [ -f exclude_packages.${ARCH} ]; then
@@ -135,7 +133,6 @@ _setup(){
 
 	if [ -f chroot/root/customise_tokiroot.d/postexclude.sh ]; then
 		chroot chroot /root/customise_tokiroot.d/postexclude.sh
-		rm -r chroot/root/customise_tokiroot.d
 	fi
 
 	# flatpak's pkgs
@@ -144,6 +141,10 @@ _setup(){
 		chroot chroot flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 		chroot chroot flatpak update
 		chroot chroot flatpak install -y flathub $(cat flatpak_packages.${ARCH})
+	fi
+
+	if [ -d chroot/root/customise_tokiroot.d ]; then
+		rm -r chroot/root/customise_tokiroot.d
 	fi
 
 	_PATH="/usr/local/sbin:/usr/local/bin:/usr/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl:/usr/sbin"
